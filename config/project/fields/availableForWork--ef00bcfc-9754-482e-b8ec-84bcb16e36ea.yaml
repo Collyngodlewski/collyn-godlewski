@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: availableForWork
+instructions: null
+name: 'Available for Work'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: Available
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

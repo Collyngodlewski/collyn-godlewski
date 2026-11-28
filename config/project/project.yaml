@@ -1,0 +1,96 @@
+dateModified: 1795755514
+email:
+  fromEmail: collyngodlewski@gmail.com
+  fromName: 'Collyn Godlewski'
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  documents:
+    hasUrls: true
+    name: Documents
+    settings:
+      path: '@webroot/uploads/documents'
+    type: craft\fs\Local
+    url: '@web/uploads/documents'
+  images:
+    hasUrls: true
+    name: Images
+    settings:
+      path: '@webroot/uploads/images'
+    type: craft\fs\Local
+    url: '@web/uploads/images'
+meta:
+  __names__:
+    2ae10c74-b44e-4d4b-a606-189cd6d5fbfa: 'Résumé (PDF)' # Résumé (PDF)
+    2c1129cc-5687-4175-bcd3-461478908d4f: Experience # Experience
+    2da3fc0c-01b5-4117-9007-f64b11e6791e: 'Site Info' # Site Info
+    2e7aef69-5775-459d-969f-8c715d1349f0: Quote # Quote
+    2f43faa1-4e4f-46dc-854d-9a5581d6ef5a: Home # Home
+    4a10538d-30ce-4365-89a0-8d222b2d5022: Projects # Projects
+    4a53647e-5a69-44d7-bb5e-795af6cbb07e: Heading # Heading
+    5b3acfc3-5045-468a-8779-d695be7dfdd2: 'Featured Image' # Featured Image
+    5cd426d5-c06f-40b1-b066-f4f45eb6024d: Experience # Experience
+    5dacfb1f-795c-415b-aaa1-53a8a002c51d: Images # Images
+    5e54b18e-b160-44b9-a1c5-9eeee30e7427: Gallery # Gallery
+    6b760e88-041c-48a4-9a9f-71411f41100b: Technologies # Technologies
+    7c123972-1044-4bdd-b47c-efcc9a39161d: Image # Image
+    7fd12380-e343-451a-bdd9-1ff8510d10a8: 'Live Site' # Live Site
+    8a2e6454-63f4-418c-8310-de32e9899754: 'Start Date' # Start Date
+    028a5def-8e66-47b0-a852-b53c5862276d: 'Engagement Type' # Engagement Type
+    56d17855-41f6-4bca-b245-4d7332314f95: Intro # Intro
+    58fb3b66-2755-4d7c-951c-17c384acad15: 'Social Links' # Social Links
+    62f41afa-a765-4ff4-9faf-afb3c87f84e7: Featured # Featured
+    64efbd5e-077b-4987-89ef-cd3258589448: Contact # Contact
+    65c33f15-e440-4128-b1d3-4d50905aa581: 'Success Message' # Success Message
+    068ff1ef-6d76-46b0-a9be-afaf51926abf: 'End Date' # End Date
+    72a559b3-72f7-4648-a515-788a0051caa6: 'Rich Text' # Rich Text
+    72e8645b-8e5c-4390-b67a-b568f807ec70: Quote # Quote
+    99d58a3f-dc40-49ae-b833-46d05ae22340: Location # Location
+    132b0c68-6f11-4376-adcd-34cab7c824bd: Home # Home
+    341e0605-ab45-479a-a34d-c8ab14c4bd72: 'Public Email' # Public Email
+    509d68d5-df3d-4fc7-b17e-c06746134ec6: 'My Role' # My Role
+    541a1427-e87a-4c14-b4e0-f7d0d684a142: Text # Text
+    553da13c-3039-4d7a-a697-2d118c1f7390: Summary # Summary
+    588af6e8-f6a2-46dc-be14-0cfd8ba547e5: Attribution # Attribution
+    668d5fbf-5dfe-4291-b67d-4a4f2884ccb2: Contact # Contact
+    681e97d8-346f-4694-bdf9-22c9bb8bb529: 'Job Title' # Job Title
+    7216a403-ad56-4b7d-9ba4-731719e8bcb0: 'Project Type' # Project Type
+    9284f5b5-044d-49dc-82b9-dc6f769e3c79: 'Collyn Godlewski' # Collyn Godlewski
+    10644d31-32c6-45a9-ae72-e1932d5d73d1: 'Collyn Godlewski' # Collyn Godlewski
+    494266fe-48f9-4f1e-9444-cb2607591f3d: Image # Image
+    8910827e-240d-47d2-bc01-5b655d0252dc: Website # Website
+    a017d55c-7d76-40f1-a43f-1c8fa5efd87b: Documents # Documents
+    a58fd3dd-349c-4e3b-95e3-1727e7263f1e: Technologies # Technologies
+    ab42ec07-7ea2-4428-a48d-26f93dd34d09: Tagline # Tagline
+    abb73e14-fd33-4c01-97d2-cd5415c4822b: About # About
+    adf90143-caf3-43f3-99d4-153d1833f673: 'Case Study' # Case Study
+    aebadf11-446a-4fbe-9016-fb29a9f2b7ab: About # About
+    be396d92-3230-4c49-924d-965278edc05d: Completed # Completed
+    cdbfa4fa-abc6-4ff4-9799-e2333326bcf7: Client # Client
+    daae5af5-6573-4e23-819d-583aafe2435e: Repository # Repository
+    df8d61bf-c9d1-4d98-acc7-4d3cb5051d15: 'Availability Note' # Availability Note
+    e8889a09-bd76-427e-ae1a-363177dda0ba: Project # Project
+    ebc0df18-1194-4f16-886f-270d3503a1ca: Caption # Caption
+    ef00bcfc-9754-482e-b8ec-84bcb16e36ea: 'Available for Work' # Available for Work
+    efb667e5-3a98-459f-a032-e531ffbdf9d9: Skills # Skills
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  contact-form:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+system:
+  edition: solo
+  live: true
+  name: 'Collyn Godlewski'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

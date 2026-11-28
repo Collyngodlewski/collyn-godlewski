@@ -1,0 +1,162 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  67b59629-d34c-4c0f-88c1-8d423a7a2b5d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: ad57b79e-f800-4943-9312-effe61d0602e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4a53647e-5a69-44d7-bb5e-795af6cbb07e # Heading
+            handle: null
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0730acca-800c-4bef-a74f-da6685f8273d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 56d17855-41f6-4bca-b245-4d7332314f95 # Intro
+            handle: null
+            instructions: null
+            label: 'Lead Paragraph'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ba90f89a-17e1-4970-8031-70c29589413e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5b3acfc3-5045-468a-8779-d695be7dfdd2 # Featured Image
+            handle: null
+            instructions: null
+            label: Portrait
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2b92ccca-56f8-47d2-94ac-c03fdcaf39e8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 72a559b3-72f7-4648-a515-788a0051caa6 # Rich Text
+            handle: null
+            instructions: null
+            label: Bio
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1647f1c3-546c-4014-9227-d33e6dc80403
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 0d8086d3-b701-4463-a8e6-c5730ad43033
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: efb667e5-3a98-459f-a032-e531ffbdf9d9 # Skills
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a0a2d662-62f4-4a18-87c6-e3c024ae13da
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2ae10c74-b44e-4d4b-a606-189cd6d5fbfa # Résumé (PDF)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a779d19e-037b-44c0-affa-07006f58bd9e
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Skills & Résumé'
+        uid: 4eb36088-8afa-405e-af28-514095350d4b
+        userCondition: null
+    thumbFieldKey: null
+handle: about
+hasTitleField: true
+icon: user
+name: About
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

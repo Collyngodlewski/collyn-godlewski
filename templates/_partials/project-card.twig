@@ -1,0 +1,33 @@
+{#
+ # Project card used on the homepage and the Work index.
+ # Expects: project (Entry, ideally eager-loaded with featuredImage + projectType)
+ #}
+{%- set image = project.featuredImage|first -%}
+{%- set type = project.projectType|first -%}
+<article class="card">
+    <a class="card__link" href="{{ project.url }}">
+        <div class="card__media">
+            {% if image %}
+                <img
+                    src="{{ image.getUrl({ width: 800, height: 500, mode: 'crop' }) }}"
+                    srcset="{{ image.getUrl({ width: 800, height: 500, mode: 'crop' }) }} 800w, {{ image.getUrl({ width: 1400, height: 875, mode: 'crop' }) }} 1400w"
+                    sizes="(min-width: 900px) 50vw, 100vw"
+                    width="800" height="500"
+                    alt="{{ image.alt ?? '' }}"
+                    loading="lazy">
+            {% else %}
+                <div class="card__placeholder" aria-hidden="true">
+                    <span>{{ project.title }}</span>
+                </div>
+            {% endif %}
+        </div>
+        <div class="card__body">
+            <div class="card__meta">
+                {% include '_partials/type-badge' with { type: type, showKind: false } only %}
+                {% if project.completedDate %}<span class="card__year">{{ project.completedDate|date('Y') }}</span>{% endif %}
+            </div>
+            <h3 class="card__title">{{ project.title }}</h3>
+            {% if project.summary %}<p class="card__summary">{{ project.summary }}</p>{% endif %}
+        </div>
+    </a>
+</article>

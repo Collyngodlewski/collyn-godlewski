@@ -1,0 +1,95 @@
+{#
+ # Base layout — every page extends this.
+ #
+ # Child templates can set:
+ #   pageTitle        – text for <title> (falls back to entry.title)
+ #   pageDescription  – meta description (falls back to entry.summary / global tagline)
+ #   ogImage          – an Asset for social previews
+ #}
+{%- set siteName = siteName ?? craft.app.sites.currentSite.name -%}
+{%- set pageTitle = pageTitle ?? entry.title ?? null -%}
+{%- set isHome = craft.app.request.pathInfo == '' -%}
+{%- set fullTitle = (pageTitle and not isHome) ? pageTitle ~ ' — ' ~ siteName : siteName ~ (siteInfo.tagline ? ' — ' ~ siteInfo.tagline : '') -%}
+{%- set pageDescription = pageDescription ?? entry.summary ?? entry.intro ?? siteInfo.tagline ?? null -%}
+{%- set ogImage = ogImage ?? (entry.featuredImage ?? null ? entry.featuredImage.one() : null) -%}
+{%- set section = craft.app.request.segments|first -%}
+<!DOCTYPE html>
+<html lang="{{ craft.app.language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ fullTitle }}</title>
+    {% if pageDescription %}<meta name="description" content="{{ pageDescription|striptags|trim }}">{% endif %}
+    <link rel="canonical" href="{{ craft.app.request.absoluteUrl|split('?')|first }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ siteName }}">
+    <meta property="og:title" content="{{ fullTitle }}">
+    {% if pageDescription %}<meta property="og:description" content="{{ pageDescription|striptags|trim }}">{% endif %}
+    {% if ogImage %}<meta property="og:image" content="{{ ogImage.getUrl({ width: 1200, height: 630, mode: 'crop' }) }}">{% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="color-scheme" content="light dark">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ url('assets/css/site.css') }}?v={{ craft.app.info.configVersion|slice(0, 8) }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyClass %}{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="wordmark" href="{{ siteUrl }}">
+                <span class="wordmark__name">{{ siteName }}</span>
+                {% if siteInfo.tagline %}<span class="wordmark__tag">{{ siteInfo.tagline }}</span>{% endif %}
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="visually-hidden">Menu</span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                {% set navItems = [
+                    { label: 'Work', url: url('projects'), active: section == 'projects' },
+                    { label: 'About', url: url('about'), active: section == 'about' },
+                    { label: 'Contact', url: url('contact'), active: section == 'contact' },
+                ] %}
+                <ul>
+                    {% for item in navItems %}
+                        <li><a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <p class="site-footer__name">{{ siteName }}</p>
+                {% if siteInfo.contactEmail %}
+                    <p><a href="mailto:{{ siteInfo.contactEmail }}">{{ siteInfo.contactEmail }}</a></p>
+                {% endif %}
+            </div>
+            {% if siteInfo.socialLinks|length %}
+                <ul class="site-footer__links">
+                    {% for link in siteInfo.socialLinks %}
+                        <li><a href="{{ link.url }}" rel="me noopener" target="_blank">{{ link.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <p class="site-footer__legal">&copy; {{ now|date('Y') }} {{ siteName }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url('assets/js/site.js') }}" defer></script>
+</body>
+</html>

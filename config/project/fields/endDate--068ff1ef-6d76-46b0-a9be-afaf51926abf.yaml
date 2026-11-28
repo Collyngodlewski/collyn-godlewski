@@ -1,0 +1,17 @@
+columnSuffix: null
+handle: endDate
+instructions: 'Leave blank if this is ongoing.'
+name: 'End Date'
+searchable: false
+settings:
+  max: null
+  min: null
+  minuteIncrement: 30
+  showDate: true
+  showTime: false
+  showTimeZone: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Date
+warning: null

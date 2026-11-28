@@ -1,0 +1,66 @@
+{#
+ # /projects — all work, filterable by Project Type (?type=<experience-slug>).
+ # Filtering is plain links + a query string, so it works without JavaScript.
+ #}
+{% extends '_layouts/base' %}
+
+{% set pageTitle = 'Work' %}
+{% set pageDescription = 'Selected projects — client work, past roles and freelance.' %}
+
+{# Only list project types that actually have projects #}
+{% set types = craft.entries().section('experience').all()|filter(t =>
+    craft.entries().section('projects').relatedTo({ targetElement: t, field: 'projectType' }).exists()
+) %}
+
+{% set activeSlug = craft.app.request.getQueryParam('type') %}
+{% set activeType = activeSlug ? (types|filter(t => t.slug == activeSlug)|first) : null %}
+
+{% set projectQuery = craft.entries()
+    .section('projects')
+    .with(['featuredImage', 'projectType']) %}
+{% if activeType %}
+    {% do projectQuery.relatedTo({ targetElement: activeType, field: 'projectType' }) %}
+{% endif %}
+
+{% set projects = projectQuery.all() %}
+
+{% block content %}
+    <header class="page-header container">
+        <h1 class="page-header__title">Work</h1>
+        <p class="page-header__intro">
+            {% if activeType %}
+                Projects from {{ activeType.title }}{% if activeType.jobTitle %}, where I {{ activeType.engagementType.value == 'current' ? 'work' : 'worked' }} as {{ activeType.jobTitle|lower }}{% endif %}.
+            {% else %}
+                A selection of things I’ve designed, built and shipped — at work and on my own.
+            {% endif %}
+        </p>
+    </header>
+
+    <div class="container">
+        {% if types|length > 1 %}
+            <nav class="filters" aria-label="Filter by project type">
+                <a class="filters__item" href="{{ url('projects') }}"{% if not activeType %} aria-current="true"{% endif %}>All</a>
+                {% for type in types %}
+                    <a class="filters__item filters__item--{{ type.engagementType.value }}"
+                       href="{{ url('projects', { type: type.slug }) }}"
+                       {% if activeType and activeType.id == type.id %}aria-current="true"{% endif %}>
+                        <span class="badge__dot" aria-hidden="true"></span>
+                        {{ type.title }}
+                    </a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if projects|length %}
+            <div class="grid grid--2">
+                {% for project in projects %}
+                    {% include '_partials/project-card' with { project } only %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No projects here yet.</p>
+        {% endif %}
+    </div>
+
+    {% include '_partials/cta' %}
+{% endblock %}

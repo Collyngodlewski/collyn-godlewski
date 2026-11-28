@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: clientName
+instructions: 'Optional — the client or brand this was built for (useful for agency & freelance work).'
+name: Client
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

@@ -1,0 +1,49 @@
+columnSuffix: null
+handle: skills
+instructions: 'Grouped skills shown on the About page.'
+name: Skills
+searchable: false
+settings:
+  addRowLabel: 'Add a skill group'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Group
+            -
+              - handle
+              - group
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 30%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - 'Skills (comma separated)'
+            -
+              - handle
+              - items
+            -
+              - type
+              - singleline
+            -
+              - width
+              - ''
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

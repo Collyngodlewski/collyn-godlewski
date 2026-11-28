@@ -1,0 +1,15 @@
+{% extends '_layouts/base' %}
+
+{% set pageTitle = 'Page not found' %}
+
+{% block content %}
+    <header class="page-header container">
+        <p class="eyebrow">404</p>
+        <h1 class="page-header__title">That page doesn’t exist.</h1>
+        <p class="page-header__intro">It may have moved, or the link might be wrong.</p>
+        <p class="hero__actions">
+            <a class="button" href="{{ siteUrl }}">Go home</a>
+            <a class="button button--ghost" href="{{ url('projects') }}">See my work</a>
+        </p>
+    </header>
+{% endblock %}

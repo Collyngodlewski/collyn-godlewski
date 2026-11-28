@@ -1,0 +1,128 @@
+{#
+ # Single project / case study.
+ #}
+{% extends '_layouts/base' %}
+
+{% set type = entry.projectType.one() %}
+{% set image = entry.featuredImage.one() %}
+{% set technologies = entry.technologies.all() %}
+{% set prevProject = entry.getPrev({ section: 'projects' }) %}
+{% set nextProject = entry.getNext({ section: 'projects' }) %}
+
+{% block content %}
+    <article class="project">
+        <header class="project__header container">
+            <a class="back-link" href="{{ url('projects') }}">&larr; All work</a>
+            <div class="project__badge">
+                {% include '_partials/type-badge' with { type } only %}
+            </div>
+            <h1 class="project__title">{{ entry.title }}</h1>
+            {% if entry.summary %}<p class="project__summary">{{ entry.summary }}</p>{% endif %}
+        </header>
+
+        <div class="container">
+            <dl class="facts">
+                {% if type %}
+                    <div class="facts__item">
+                        <dt>{{ type.engagementType.value == 'freelance' ? 'Type' : 'Company' }}</dt>
+                        <dd>{{ type.title }}</dd>
+                    </div>
+                {% endif %}
+                {% if entry.clientName %}
+                    <div class="facts__item"><dt>Client</dt><dd>{{ entry.clientName }}</dd></div>
+                {% endif %}
+                {% if entry.projectRole %}
+                    <div class="facts__item"><dt>Role</dt><dd>{{ entry.projectRole }}</dd></div>
+                {% endif %}
+                {% if entry.completedDate %}
+                    <div class="facts__item"><dt>Year</dt><dd>{{ entry.completedDate|date('Y') }}</dd></div>
+                {% endif %}
+                {% if technologies|length %}
+                    <div class="facts__item facts__item--wide">
+                        <dt>Stack</dt>
+                        <dd>
+                            <ul class="tags">
+                                {% for tech in technologies %}<li>{{ tech.title }}</li>{% endfor %}
+                            </ul>
+                        </dd>
+                    </div>
+                {% endif %}
+            </dl>
+
+            {% if entry.liveUrl or entry.repoUrl %}
+                <p class="project__links">
+                    {% if entry.liveUrl %}
+                        <a class="button" href="{{ entry.liveUrl.url }}" target="_blank" rel="noopener">Visit site &nearr;</a>
+                    {% endif %}
+                    {% if entry.repoUrl %}
+                        <a class="button button--ghost" href="{{ entry.repoUrl.url }}" target="_blank" rel="noopener">View code &nearr;</a>
+                    {% endif %}
+                </p>
+            {% endif %}
+        </div>
+
+        {% if image %}
+            <figure class="project__hero container container--wide">
+                <img
+                    src="{{ image.getUrl({ width: 1600 }) }}"
+                    srcset="{{ image.getUrl({ width: 900 }) }} 900w, {{ image.getUrl({ width: 1600 }) }} 1600w, {{ image.getUrl({ width: 2400 }) }} 2400w"
+                    sizes="(min-width: 1280px) 1280px, 100vw"
+                    alt="{{ image.alt ?? '' }}">
+            </figure>
+        {% endif %}
+
+        <div class="prose-blocks container container--narrow">
+            {% for block in entry.contentBlocks.all() %}
+                {% switch block.type.handle %}
+                    {% case 'blockText' %}
+                        <div class="prose">{{ block.richText }}</div>
+                    {% case 'blockImage' %}
+                        {% set img = block.singleImage.one() %}
+                        {% if img %}
+                            <figure class="figure">
+                                <img src="{{ img.getUrl({ width: 1400 }) }}" alt="{{ img.alt ?? '' }}" loading="lazy">
+                                {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+                            </figure>
+                        {% endif %}
+                    {% case 'blockQuote' %}
+                        <blockquote class="pullquote">
+                            <p>{{ block.quoteText|nl2br }}</p>
+                            {% if block.attribution %}<cite>{{ block.attribution }}</cite>{% endif %}
+                        </blockquote>
+                {% endswitch %}
+            {% endfor %}
+        </div>
+
+        {% set gallery = entry.gallery.all() %}
+        {% if gallery|length %}
+            <section class="gallery container" aria-label="Gallery">
+                {% for img in gallery %}
+                    <figure class="gallery__item">
+                        <a href="{{ img.url }}" target="_blank" rel="noopener">
+                            <img src="{{ img.getUrl({ width: 1000 }) }}" alt="{{ img.alt ?? '' }}" loading="lazy">
+                        </a>
+                    </figure>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% if prevProject or nextProject %}
+            <nav class="pager container" aria-label="More projects">
+                {% if prevProject %}
+                    <a class="pager__link pager__link--prev" href="{{ prevProject.url }}">
+                        <span class="pager__label">Previous</span>
+                        <span class="pager__title">{{ prevProject.title }}</span>
+                    </a>
+                {% else %}<span></span>{% endif %}
+                {% if nextProject %}
+                    <a class="pager__link pager__link--next" href="{{ nextProject.url }}">
+                        <span class="pager__label">Next</span>
+                        <span class="pager__title">{{ nextProject.title }}</span>
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </article>
+
+    {% include '_partials/cta' %}
+{% endblock %}

@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: resumeFile
+instructions: null
+name: 'Résumé (PDF)'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - pdf
+    - word
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:a017d55c-7d76-40f1-a43f-1c8fa5efd87b' # Documents
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: null
+  restrictedLocationSubpath: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:a017d55c-7d76-40f1-a43f-1c8fa5efd87b' # Documents
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

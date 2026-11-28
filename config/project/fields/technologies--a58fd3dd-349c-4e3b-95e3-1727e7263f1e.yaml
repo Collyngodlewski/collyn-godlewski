@@ -1,0 +1,24 @@
+columnSuffix: null
+handle: technologies
+instructions: 'Craft CMS, Laravel, Vue, Tailwind…'
+name: Technologies
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  source: 'taggroup:6b760e88-041c-48a4-9a9f-71411f41100b' # Technologies
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Tags
+warning: null

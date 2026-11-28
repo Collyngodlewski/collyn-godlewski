@@ -1,0 +1,39 @@
+{#
+ # Experience timeline (homepage + About page).
+ # Expects: experience (array of Experience entries), showSummary (bool, default false)
+ #}
+<ol class="timeline">
+    {% for job in experience %}
+        {%- set kind = job.engagementType.value ?: 'personal' -%}
+        {%- set projectCount = craft.entries().section('projects').relatedTo({ targetElement: job, field: 'projectType' }).count() -%}
+        <li class="timeline__item">
+            <div class="timeline__dates">
+                {% if job.startDate %}
+                    {{ job.startDate|date('Y') }}
+                    &ndash;
+                    {{ job.endDate ? job.endDate|date('Y') : 'Present' }}
+                {% endif %}
+            </div>
+            <div class="timeline__body">
+                <h3 class="timeline__title">
+                    {{ job.title }}
+                    <span class="badge badge--{{ kind }} badge--inline">
+                        <span class="badge__dot" aria-hidden="true"></span>
+                        <span class="badge__name">{{ job.engagementType.label }}</span>
+                    </span>
+                </h3>
+                <p class="timeline__role">
+                    {{ job.jobTitle }}{% if job.workLocation %} · {{ job.workLocation }}{% endif %}
+                </p>
+                {% if (showSummary ?? false) and job.summary %}
+                    <p class="timeline__summary">{{ job.summary }}</p>
+                {% endif %}
+                {% if projectCount %}
+                    <a class="text-link text-link--small" href="{{ url('projects', { type: job.slug }) }}">
+                        {{ projectCount }} {{ projectCount == 1 ? 'project' : 'projects' }} &rarr;
+                    </a>
+                {% endif %}
+            </div>
+        </li>
+    {% endfor %}
+</ol>

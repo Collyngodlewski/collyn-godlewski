@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: summary
+instructions: 'A short, one–two sentence description used on cards and in meta descriptions.'
+name: Summary
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 3
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

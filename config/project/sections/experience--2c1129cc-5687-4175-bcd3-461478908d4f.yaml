@@ -1,0 +1,24 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 5cd426d5-c06f-40b1-b066-f4f45eb6024d # Experience
+handle: experience
+maxAuthors: 1
+minAuthors: 1
+name: Experience
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  9284f5b5-044d-49dc-82b9-dc6f769e3c79: # Collyn Godlewski
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+structure:
+  maxLevels: 1
+  uid: e7aa978d-70da-4bb3-a3c6-b9e96f29f8c8
+type: structure

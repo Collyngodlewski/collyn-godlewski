@@ -1,0 +1,9 @@
+/.env
+/.idea
+/vendor
+.DS_Store
+/storage/*
+!/storage/.gitkeep
+/web/cpresources
+/web/uploads/*
+!/web/uploads/.gitkeep

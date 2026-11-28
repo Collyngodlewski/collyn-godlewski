@@ -1,0 +1,17 @@
+{#
+ # Project-type badge.
+ # Shows where a project was done (e.g. "Artisan Digital Media") with a coloured
+ # dot + label for the engagement kind (Current Role / Previous Role / Freelance / Personal).
+ #
+ # Usage: {% include '_partials/type-badge' with { type: experienceEntry, showKind: true } only %}
+ #}
+{%- if type -%}
+    {%- set kind = type.engagementType.value ?: 'personal' -%}
+    <span class="badge badge--{{ kind }}">
+        <span class="badge__dot" aria-hidden="true"></span>
+        <span class="badge__name">{{ type.title }}</span>
+        {%- if (showKind ?? true) and kind != 'freelance' and kind != 'personal' -%}
+            <span class="badge__kind">{{ type.engagementType.label }}</span>
+        {%- endif -%}
+    </span>
+{%- endif -%}

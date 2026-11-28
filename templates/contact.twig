@@ -1,0 +1,112 @@
+{#
+ # Contact page — posts to the first-party Contact Form plugin.
+ # Recipient is set via CONTACT_FORM_TO_EMAIL in .env (see config/contact-form.php).
+ #}
+{% extends '_layouts/base' %}
+
+{% set submission = submission ?? null %}
+{% set sent = craft.app.session.hasFlash('success') %}
+
+{% macro fieldError(submission, attr) %}
+    {% if submission and submission.hasErrors(attr) %}
+        <p class="form__error" id="{{ attr }}-error">{{ submission.getFirstError(attr) }}</p>
+    {% endif %}
+{% endmacro %}
+
+{% block content %}
+    <header class="page-header container">
+        <h1 class="page-header__title">{{ entry.heading ?: entry.title }}</h1>
+        {% if entry.intro %}<p class="page-header__intro">{{ entry.intro }}</p>{% endif %}
+    </header>
+
+    <div class="container contact">
+        <div class="contact__form">
+            {% if sent %}
+                <div class="notice notice--success" role="status">
+                    <p>{{ entry.successMessage ?: 'Thanks — your message has been sent.' }}</p>
+                </div>
+            {% else %}
+                {% if submission and submission.hasErrors() %}
+                    <div class="notice notice--error" role="alert">
+                        <p>Something wasn’t quite right — please check the fields below.</p>
+                    </div>
+                {% endif %}
+
+                <form class="form" method="post" accept-charset="UTF-8" novalidate>
+                    {{ csrfInput() }}
+                    {{ actionInput('contact-form/send') }}
+                    {{ redirectInput(entry.url) }}
+
+                    <div class="form__row form__row--split">
+                        <div class="form__field">
+                            <label for="fromName">Name</label>
+                            <input id="fromName" type="text" name="fromName" autocomplete="name" required
+                                   value="{{ submission.fromName ?? '' }}">
+                            {{ _self.fieldError(submission, 'fromName') }}
+                        </div>
+                        <div class="form__field">
+                            <label for="fromEmail">Email</label>
+                            <input id="fromEmail" type="email" name="fromEmail" autocomplete="email" required
+                                   value="{{ submission.fromEmail ?? '' }}"
+                                   {% if submission and submission.hasErrors('fromEmail') %}aria-invalid="true" aria-describedby="fromEmail-error"{% endif %}>
+                            {{ _self.fieldError(submission, 'fromEmail') }}
+                        </div>
+                    </div>
+
+                    <div class="form__field">
+                        <label for="subject">What’s this about?</label>
+                        <select id="subject" name="subject">
+                            {% for option in ['New project', 'Freelance work', 'Job opportunity', 'Just saying hello'] %}
+                                <option{% if (submission.subject ?? '') == option %} selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form__field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="7" required
+                                  {% if submission and submission.hasErrors('message') %}aria-invalid="true" aria-describedby="message-error"{% endif %}>{{ submission.message ?? '' }}</textarea>
+                        {{ _self.fieldError(submission, 'message') }}
+                    </div>
+
+                    {# Honeypot — hidden from people, tempting to bots. See modules/Module.php #}
+                    <div class="visually-hidden" aria-hidden="true">
+                        <label for="website_url">Leave this empty</label>
+                        <input id="website_url" type="text" name="website_url" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button class="button" type="submit">Send message</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <aside class="contact__aside">
+            {% if siteInfo.availableForWork %}
+                <p class="status">
+                    <span class="status__dot" aria-hidden="true"></span>
+                    {{ siteInfo.availabilityNote ?: 'Available for work' }}
+                </p>
+            {% endif %}
+            <dl class="contact__details">
+                {% if siteInfo.contactEmail %}
+                    <dt>Email</dt>
+                    <dd><a href="mailto:{{ siteInfo.contactEmail }}">{{ siteInfo.contactEmail }}</a></dd>
+                {% endif %}
+                {% if siteInfo.workLocation %}
+                    <dt>Based in</dt>
+                    <dd>{{ siteInfo.workLocation }}</dd>
+                {% endif %}
+                {% if siteInfo.socialLinks|length %}
+                    <dt>Elsewhere</dt>
+                    <dd>
+                        <ul class="plain-list">
+                            {% for link in siteInfo.socialLinks %}
+                                <li><a href="{{ link.url }}" target="_blank" rel="me noopener">{{ link.label }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </dd>
+                {% endif %}
+            </dl>
+        </aside>
+    </div>
+{% endblock %}

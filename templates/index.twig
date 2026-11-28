@@ -1,0 +1,56 @@
+{% extends '_layouts/base' %}
+
+{% set featured = craft.entries()
+    .section('projects')
+    .featured(true)
+    .with(['featuredImage', 'projectType'])
+    .limit(4)
+    .all() %}
+{% if featured is empty %}
+    {% set featured = craft.entries().section('projects').with(['featuredImage', 'projectType']).limit(4).all() %}
+{% endif %}
+
+{% set experience = craft.entries().section('experience').limit(4).all() %}
+
+{% block content %}
+    <section class="hero container">
+        {% if siteInfo.availableForWork %}
+            <p class="status">
+                <span class="status__dot" aria-hidden="true"></span>
+                {{ siteInfo.availabilityNote ?: 'Available for work' }}
+            </p>
+        {% endif %}
+        <h1 class="hero__heading">{{ entry.heading ?: entry.title }}</h1>
+        {% if entry.intro %}<p class="hero__intro">{{ entry.intro }}</p>{% endif %}
+        <p class="hero__actions">
+            <a class="button" href="{{ url('projects') }}">View my work</a>
+            <a class="button button--ghost" href="{{ url('contact') }}">Get in touch</a>
+        </p>
+    </section>
+
+    {% if featured|length %}
+        <section class="section container" aria-labelledby="featured-heading">
+            <header class="section__header">
+                <h2 id="featured-heading" class="eyebrow">Selected work</h2>
+                <a class="text-link" href="{{ url('projects') }}">All projects &rarr;</a>
+            </header>
+            <div class="grid grid--2">
+                {% for project in featured %}
+                    {% include '_partials/project-card' with { project } only %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if experience|length %}
+        <section class="section container" aria-labelledby="experience-heading">
+            <header class="section__header">
+                <h2 id="experience-heading" class="eyebrow">Experience</h2>
+                <a class="text-link" href="{{ url('about') }}#experience">More about me &rarr;</a>
+            </header>
+            {% include '_partials/experience-list' with { experience } only %}
+        </section>
+    {% endif %}
+
+    {% include '_partials/cta' %}
+{% endblock %}

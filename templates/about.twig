@@ -1,0 +1,59 @@
+{% extends '_layouts/base' %}
+
+{% set portrait = entry.featuredImage.one() %}
+{% set resume = entry.resumeFile.one() %}
+{% set experience = craft.entries().section('experience').all() %}
+
+{% block content %}
+    <header class="page-header container">
+        <h1 class="page-header__title">{{ entry.heading ?: entry.title }}</h1>
+        {% if entry.intro %}<p class="page-header__intro">{{ entry.intro }}</p>{% endif %}
+    </header>
+
+    <div class="container about">
+        <div class="about__bio">
+            <div class="prose">{{ entry.richText }}</div>
+            {% if resume %}
+                <p><a class="button button--ghost" href="{{ resume.url }}" target="_blank" rel="noopener">Download résumé</a></p>
+            {% endif %}
+        </div>
+        {% if portrait %}
+            <figure class="about__portrait">
+                <img src="{{ portrait.getUrl({ width: 720, height: 900, mode: 'crop' }) }}" width="720" height="900" alt="{{ portrait.alt ?? entry.title }}">
+            </figure>
+        {% endif %}
+    </div>
+
+    {% if experience|length %}
+        <section id="experience" class="section container" aria-labelledby="experience-heading">
+            <header class="section__header">
+                <h2 id="experience-heading" class="eyebrow">Experience</h2>
+            </header>
+            {% include '_partials/experience-list' with { experience, showSummary: true } only %}
+        </section>
+    {% endif %}
+
+    {% if entry.skills|length %}
+        <section class="section container" aria-labelledby="skills-heading">
+            <header class="section__header">
+                <h2 id="skills-heading" class="eyebrow">Skills</h2>
+            </header>
+            <dl class="skills">
+                {% for row in entry.skills %}
+                    <div class="skills__group">
+                        <dt>{{ row.group }}</dt>
+                        <dd>
+                            <ul class="tags">
+                                {% for skill in row.items|split(',') %}
+                                    {% if skill|trim %}<li>{{ skill|trim }}</li>{% endif %}
+                                {% endfor %}
+                            </ul>
+                        </dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        </section>
+    {% endif %}
+
+    {% include '_partials/cta' %}
+{% endblock %}

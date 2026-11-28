@@ -1,0 +1,116 @@
+fieldLayouts:
+  a25b09d4-89f7-4cd3-89df-13a61302ae49:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ab42ec07-7ea2-4428-a48d-26f93dd34d09 # Tagline
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bbef2610-a500-410c-b118-1f8392646a42
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 341e0605-ab45-479a-a34d-c8ab14c4bd72 # Public Email
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1d806eb9-10c7-46a7-a044-0942647c249e
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 99d58a3f-dc40-49ae-b833-46d05ae22340 # Location
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 998d7bb1-3068-443a-84a0-59cf6d3a8ebd
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ef00bcfc-9754-482e-b8ec-84bcb16e36ea # Available for Work
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c55a0d7f-bf31-476e-85a5-34fd01dd9181
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: df8d61bf-c9d1-4d98-acc7-4d3cb5051d15 # Availability Note
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c753626e-17a0-473a-8e37-cf8d49502f18
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 58fb3b66-2755-4d7c-951c-17c384acad15 # Social Links
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5cce8eed-681a-4ef9-8df3-fdf00ff3adcc
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 71e13e7d-8c30-476a-aea7-c37c461e72a8
+        userCondition: null
+    thumbFieldKey: null
+handle: siteInfo
+name: 'Site Info'
+sortOrder: 1

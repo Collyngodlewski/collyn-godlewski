@@ -1,0 +1,38 @@
+columnSuffix: null
+handle: contentBlocks
+instructions: 'Write up the project: the problem, your approach, results. Mix text, images and quotes.'
+name: 'Case Study'
+searchable: false
+settings:
+  createButtonLabel: 'Add block'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 541a1427-e87a-4c14-b4e0-f7d0d684a142 # Text
+    -
+      __assoc__:
+        -
+          - uid
+          - 7c123972-1044-4bdd-b47c-efcc9a39161d # Image
+    -
+      __assoc__:
+        -
+          - uid
+          - 2e7aef69-5775-459d-969f-8c715d1349f0 # Quote
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null
